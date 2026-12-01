@@ -1,0 +1,234 @@
+
+{
+    "metadata": {
+        "description": "Zentrale Konfiguration der Anwendung DividendLife.",
+        "author": "Lilly Dürr",
+        "date": "2026-11-15",
+        "version": "1.0.0",
+        "licence": "All rights reserved",
+        "ai_support": "Implementierungsvorschlag",
+        "ai_log": "KI-002"
+    },
+    "initial_capital": 13000,
+    "tax_rate": 0.30,
+    "token_expire_minutes": 60,
+    "update_interval": 20,
+    "external_data_updates_enabled": true,
+    "dividend_update_time": "18:00",
+    "stock_history_times": ["09:00", "17:30"],
+    "portfolio_history_time": "17:30",
+    "session_cleanup_time": "00:00",
+    "timezone": "Europe/Berlin",
+    "source_url": "https://markets.traderfox.com/realtimekurse/6549-dax/",
+    "stock_metadata": {
+            "386496": {
+                    "ticker": "ADS",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386496-adidas-ag"
+            },
+            "424428": {
+                    "ticker": "AIR",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/424428-airbus-se"
+            },
+            "386536": {
+                    "ticker": "ALV",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386536-allianz-se"
+            },
+            "386575": {
+                    "ticker": "BAS",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386575-basf-se"
+            },
+            "386576": {
+                    "ticker": "BAYN",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386576-bayer-ag"
+            },
+            "386603": {
+                    "ticker": "BMW",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386603-bayerische-motoren-werke-ag"
+            },
+            "386583": {
+                    "ticker": "BEI",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386583-beiersdorf-ag"
+            },
+            "386606": {
+                    "ticker": "BNR",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386606-brenntag-se"
+            },
+            "389001": {
+                    "ticker": "CBK",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/389001-commerzbank-ag"
+            },
+            "386660": {
+                    "ticker": "CON",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386660-continental-ag"
+            },
+            "20432337": {
+                    "ticker": "DTG",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/20432337-daimler-truck-holding-ag"
+            },
+            "386695": {
+                    "ticker": "DBK",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386695-deutsche-bank-ag"
+            },
+            "386693": {
+                    "ticker": "DB1",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386693-deutsche-boerse-ag"
+            },
+            "386719": {
+                    "ticker": "DTE",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386719-deutsche-telekom-ag"
+            },
+            "386711": {
+                    "ticker": "DHL",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386711-dhl-ag"
+            },
+            "386754": {
+                    "ticker": "EOAN",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386754-eon-se"
+            },
+            "386795": {
+                    "ticker": "FME",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386795-fresenius-medical-care-ag"
+            },
+            "386807": {
+                    "ticker": "FRE",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386807-fresenius-se-co-kgaa"
+            },
+            "386815": {
+                    "ticker": "G1A",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386815-gea-group-ag"
+            },
+            "386884": {
+                    "ticker": "HNR1",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386884-hannover-rueck-se"
+            },
+            "386874": {
+                    "ticker": "HEI",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386874-heidelberg-materials-ag"
+            },
+            "386876": {
+                    "ticker": "HEN3",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386876-henkel-ag-co-kgaa"
+            },
+            "386886": {
+                    "ticker": "HOT",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386886-hochtief-ag"
+            },
+            "386904": {
+                    "ticker": "IFX",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386904-infineon-technologies-ag"
+            },
+            "386689": {
+                    "ticker": "MBG",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/386689-mercedes-benz-group-ag"
+            },
+            "387023": {
+                    "ticker": "MRK",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387023-merck-kgaa"
+            },
+            "387026": {
+                    "ticker": "MTX",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387026-mtu-aero-engines-ag"
+            },
+            "387030": {
+                    "ticker": "MUV2",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387030-muenchener-rueckversicherungs-gesellschaft-ag-in-muenchen"
+            },
+            "123454033": {
+                    "ticker": "QIA",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/123454033-qiagen-nv"
+            },
+            "387157": {
+                    "ticker": "RHM",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387157-rheinmetall-ag"
+            },
+            "387173": {
+                    "ticker": "RWE",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387173-rwe-ag"
+            },
+            "387185": {
+                    "ticker": "SAP",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387185-sap-se"
+            },
+            "2071597": {
+                    "ticker": "G24",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/2071597-scout24-ag"
+            },
+            "387205": {
+                    "ticker": "SIE",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387205-siemens-ag"
+            },
+            "14880760": {
+                    "ticker": "ENR",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/14880760-siemens-energy-ag"
+            },
+            "6200352": {
+                    "ticker": "SHL",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/6200352-siemens-healthineers-ag"
+            },
+            "387243": {
+                    "ticker": "SY1",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387243-symrise-ag"
+            },
+            "387321": {
+                    "ticker": "VOW3",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/387321-volkswagen-ag-vz"
+            },
+            "424423": {
+                    "ticker": "VNA",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/424423-vonovia-se"
+            },
+            "906791": {
+                    "ticker": "ZAL",
+                    "currency": "EUR",
+                    "detail_url": "https://markets.traderfox.com/aktien/906791-zalando-se"
+            }
+    },
+    "backend_base_url": "http://127.0.0.1:8000",
+    "stock_request_timeout": 10,
+    "api_request_timeout": 30,
+    "max_price_age": 60,
+    "database_path": "Backend/data/dividendlife.db",
+    "token_algorithm": "HS256",
+    "backend_port": 8000,
+    "frontend_port": 8001
+}
+

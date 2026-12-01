@@ -1,0 +1,194 @@
+
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Registrierungsseite von DividendLife.
+
+    author: Lilly Dürr
+    date: 2026-11-16
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-053
+#}
+
+{% block content %}
+
+<section class="card auth-card">
+
+    <h1>Starte mit DividendLife</h1>
+
+    <p class="muted">
+        Erstelle dein kostenloses virtuelles Portfolio
+        mit einem Startkapital von 13.000 €.
+    </p>
+
+    <form id="register-form" novalidate>
+
+        <div class="form-group">
+
+            <label for="full_name">
+                Vor- und Nachname
+            </label>
+
+            <input
+                id="full_name"
+                name="full_name"
+                type="text"
+                autocomplete="name"
+                maxlength="100"
+                aria-describedby="full_name-error"
+                required
+            >
+
+            <p
+                id="full_name-error"
+                class="field-error"
+                hidden
+            ></p>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="birth_date">
+                Geburtsdatum
+            </label>
+
+            <input
+                id="birth_date"
+                name="birth_date"
+                type="date"
+                autocomplete="bday"
+                aria-describedby="birth_date-error"
+                required
+            >
+
+            <p
+                id="birth_date-error"
+                class="field-error"
+                hidden
+            ></p>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="username">
+                Benutzername
+            </label>
+
+            <input
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                maxlength="30"
+                aria-describedby="username-hint username-error"
+                required
+            >
+
+            <p
+                id="username-hint"
+                class="form-hint"
+            >
+                3–30 Zeichen: Buchstaben, Zahlen,
+                Unterstriche und Bindestriche.
+            </p>
+
+            <p
+                id="username-error"
+                class="field-error"
+                hidden
+            ></p>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="password">
+                Passwort
+            </label>
+
+            <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                aria-describedby="password-hint password-error"
+                required
+            >
+
+            <p
+                id="password-hint"
+                class="form-hint"
+            >
+                Mindestens 8 Zeichen mit Großbuchstaben,
+                Kleinbuchstaben, Zahl und Sonderzeichen.
+            </p>
+
+            <p
+                id="password-error"
+                class="field-error"
+                hidden
+            ></p>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="password_confirmation">
+                Passwort wiederholen
+            </label>
+
+            <input
+                id="password_confirmation"
+                name="password_confirmation"
+                type="password"
+                autocomplete="new-password"
+                aria-describedby="password_confirmation-error"
+                required
+            >
+
+            <p
+                id="password_confirmation-error"
+                class="field-error"
+                hidden
+            ></p>
+
+        </div>
+
+        <button
+            type="submit"
+            class="button button-primary button-full"
+            disabled
+        >
+            Konto erstellen
+        </button>
+
+    </form>
+
+    <p class="auth-link">
+
+        Bereits registriert?
+
+        <a href="/login">
+            Jetzt anmelden
+        </a>
+
+    </p>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='js/auth.js') }}"
+    defer
+></script>
+
+{% endblock %}

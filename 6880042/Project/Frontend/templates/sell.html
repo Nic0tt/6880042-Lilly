@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Aktienverkaufsseite für eine einzelne Kaufposition
+    mit Teil- und Komplettverkauf, Erlösvorschau und
+    ausdrücklicher Bestätigung von Kurs und Erlös.
+
+    author: Lilly Dürr
+    date: 2026-11-27
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-056
+#}
+
+
+{% block page_description %}
+
+<p>
+    Verkaufe ganze Aktien einer einzelnen Kaufposition.
+</p>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section
+    id="trade-root"
+    class="card trade-card"
+    data-trade-mode="sell"
+    data-resource-id="{{ position_id }}"
+>
+
+    <p id="trade-loading" class="loading-state">
+        Kaufposition wird geladen ...
+    </p>
+
+    <div id="trade-content" hidden>
+
+        <h2 id="trade-company"></h2>
+
+        <p id="trade-ticker" class="muted"></p>
+
+        <div
+            id="trade-price-warning"
+            class="message message-warning"
+            role="alert"
+            hidden
+        ></div>
+
+        <div
+            id="trade-price-change"
+            class="message message-warning trade-price-change"
+            role="status"
+            hidden
+        >
+
+            <span id="trade-price-change-text"></span>
+
+            <button
+                id="trade-price-change-apply"
+                class="button button-secondary"
+                type="button"
+            >
+                Neuen Kurs übernehmen
+            </button>
+
+        </div>
+
+        <dl class="trade-facts">
+
+            <div>
+                <dt>Aktueller Kurs</dt>
+                <dd id="trade-price"></dd>
+            </div>
+
+            <div>
+                <dt>Kursstand</dt>
+                <dd id="trade-price-time"></dd>
+            </div>
+
+            <div>
+                <dt>Kaufdatum</dt>
+                <dd id="trade-purchase-date"></dd>
+            </div>
+
+            <div>
+                <dt>Kaufpreis je Aktie</dt>
+                <dd id="trade-purchase-price"></dd>
+            </div>
+
+            <div>
+                <dt>Ursprünglich gekauft</dt>
+                <dd id="trade-original-quantity"></dd>
+            </div>
+
+            <div>
+                <dt>Verbleibend</dt>
+                <dd id="trade-remaining-quantity"></dd>
+            </div>
+
+            <div>
+                <dt>Maximal verkaufbar</dt>
+                <dd id="trade-max"></dd>
+            </div>
+
+        </dl>
+
+        <form id="trade-form" method="post" novalidate>
+
+            <div class="form-group">
+
+                <label for="trade-quantity">
+                    Anzahl der zu verkaufenden Aktien
+                </label>
+
+                <div class="trade-quantity-row">
+
+                    <input
+                        id="trade-quantity"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        aria-describedby="trade-quantity-error"
+                    >
+
+                    <button
+                        id="trade-max-button"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Alle verkaufen
+                    </button>
+
+                </div>
+
+                <p
+                    id="trade-quantity-error"
+                    class="field-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+            </div>
+
+            <p class="trade-total">
+                Verkaufserlös:
+                <strong id="trade-total"></strong>
+            </p>
+
+            <p class="form-hint">
+                Teilverkäufe sind möglich. Es können nur ganze
+                Aktien verkauft werden. Transaktionsgebühren
+                fallen nicht an.
+            </p>
+
+            <div class="button-group">
+
+                <button
+                    id="trade-submit"
+                    class="button button-primary"
+                    type="submit"
+                    disabled
+                >
+                    Verkauf prüfen
+                </button>
+
+                <a class="button button-secondary" href="/portfolio">
+                    Abbrechen
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div id="trade-result" hidden>
+
+        <h2>Verkauf erfolgreich</h2>
+
+        <dl id="trade-result-facts" class="trade-facts"></dl>
+
+        <div class="button-group">
+
+            <a class="button button-primary" href="/portfolio">
+                Zum Portfolio
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="trade-unavailable" hidden>
+
+        <p id="trade-unavailable-text" class="empty-state"></p>
+
+        <a class="button button-secondary" href="/portfolio">
+            Zum Portfolio
+        </a>
+
+    </div>
+
+</section>
+
+
+<dialog id="trade-dialog" aria-labelledby="trade-dialog-title">
+
+    <h2 id="trade-dialog-title">Verkauf bestätigen</h2>
+
+    <div
+        id="trade-dialog-notice"
+        class="message message-warning"
+        role="alert"
+        hidden
+    ></div>
+
+    <dl id="trade-dialog-summary" class="trade-facts"></dl>
+
+    <p
+        id="trade-dialog-error"
+        class="field-error"
+        role="alert"
+        hidden
+    ></p>
+
+    <div class="button-group">
+
+        <button
+            id="trade-dialog-confirm"
+            class="button button-primary"
+            type="button"
+        >
+            Verbindlich verkaufen
+        </button>
+
+        <button
+            id="trade-dialog-cancel"
+            class="button button-secondary"
+            type="button"
+        >
+            Abbrechen
+        </button>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='js/trade.js') }}"
+    defer
+></script>
+
+{% endblock %}

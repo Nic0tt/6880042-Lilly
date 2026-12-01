@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Vorläufige Seiteninhalte zur Überprüfung
+    der gemeinsamen Basisvorlage.
+
+    author: Lilly Dürr
+    date: 2026-11-16
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-051 und KI-052
+#}
+
+
+{% block page_description %}
+
+    <p>
+        Willkommen bei deiner virtuellen Portfolioverwaltung.
+    </p>
+
+{% endblock %}
+
+
+{% block content %}
+
+    <section class="card">
+
+        {% if not requires_auth %}
+
+            <h1>{{ page_title }}</h1>
+
+        {% endif %}
+
+        <p class="muted">
+
+            Diese Seite befindet sich in Entwicklung.
+
+        </p>
+
+        <p>
+
+            Vorgesehene Vorlage: {{ template_name }}
+
+        </p>
+
+        {% if stock_id is defined %}
+
+            <p>Aktien-ID: {{ stock_id }}</p>
+
+        {% endif %}
+
+        {% if position_id is defined %}
+
+            <p>Positions-ID: {{ position_id }}</p>
+
+        {% endif %}
+
+    </section>
+
+{% endblock %}

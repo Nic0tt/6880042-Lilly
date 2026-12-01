@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Dividendenübersicht mit erwarteten Brutto- und
+    Nettodividenden, Zeitraumwahl und Beitrag je Unternehmen.
+
+    author: Lilly Dürr
+    date: 2026-11-27
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-058
+#}
+
+
+{% block page_description %}
+
+<p>
+    Erwartete Dividendeneinnahmen deiner gehaltenen Aktien.
+</p>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="card-grid">
+
+    <article class="card">
+        <p class="metric-label">Jährlich brutto (erwartet)</p>
+        <p id="dv-gross" class="metric-value">–</p>
+    </article>
+
+    <article class="card">
+        <p class="metric-label">Jährlich netto (erwartet)</p>
+        <p id="dv-net" class="metric-value">–</p>
+    </article>
+
+    <article class="card">
+        <p class="metric-label">Ø monatlich netto</p>
+        <p id="dv-monthly" class="metric-value">–</p>
+    </article>
+
+    <article class="card">
+        <p class="metric-label">Ø vierteljährlich netto</p>
+        <p id="dv-quarterly" class="metric-value">–</p>
+    </article>
+
+</section>
+
+
+<section class="card">
+
+    <h2>Beitrag je Unternehmen</h2>
+
+    <div class="table-controls">
+
+        <div class="form-group">
+            <label for="dv-period">Zeitraum</label>
+            <select id="dv-period">
+                <option value="MONTHLY" selected>Monatlich</option>
+                <option value="QUARTERLY">Vierteljährlich</option>
+                <option value="YEARLY">Jährlich</option>
+            </select>
+        </div>
+
+    </div>
+
+    <p class="form-hint">
+        Alle Nettowerte berücksichtigen einen pauschalen Steuerabzug
+        von 30 %. Monatliche und vierteljährliche Werte sind
+        rechnerische Durchschnitte, kein Ausschüttungskalender.
+        Dividenden werden nicht dem Guthaben gutgeschrieben.
+    </p>
+
+    <div
+        id="dv-status"
+        class="message message-warning"
+        role="status"
+        hidden
+    ></div>
+
+    <p class="metric-label">
+        Erwartete Nettodividende im gewählten Zeitraum
+    </p>
+
+    <p id="dv-selected" class="metric-value">–</p>
+
+    <div class="table-container">
+
+        <table class="data-table dividend-table">
+
+            <thead>
+                <tr>
+                    <th scope="col">Unternehmen</th>
+                    <th scope="col">Kürzel</th>
+                    <th scope="col" class="numeric">Anzahl</th>
+                    <th scope="col" class="numeric">Dividende je Aktie / Jahr</th>
+                    <th scope="col">Rhythmus</th>
+                    <th scope="col" class="numeric">Netto im Zeitraum</th>
+                    <th scope="col" class="numeric">Anteil</th>
+                    <th scope="col">Aktualisiert</th>
+                </tr>
+            </thead>
+
+            <tbody id="dv-body"></tbody>
+
+        </table>
+
+    </div>
+
+    <p id="dv-empty" class="empty-state">
+        Dividenden werden geladen ...
+    </p>
+
+    <p id="dv-updated" class="form-hint"></p>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='js/dividends.js') }}"
+    defer
+></script>
+
+{% endblock %}

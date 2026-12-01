@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Transaktionshistorie mit Suche, Filter nach Art und
+    Zeitraum sowie Sortierung nach Datum.
+
+    author: Lilly Dürr
+    date: 2026-11-27
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-059
+#}
+
+
+{% block page_description %}
+
+<p>
+    Alle bisherigen Käufe und Verkäufe im Überblick.
+</p>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="card">
+
+    <h2>Transaktionen</h2>
+
+    <div class="table-controls">
+
+        <div class="form-group">
+            <label for="tx-search">Aktie suchen</label>
+            <input
+                id="tx-search"
+                type="search"
+                placeholder="Unternehmen oder Kürzel"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="tx-type">Art</label>
+            <select id="tx-type">
+                <option value="ALL">Alle Transaktionen</option>
+                <option value="BUY">Nur Käufe</option>
+                <option value="SELL">Nur Verkäufe</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="tx-from">Von</label>
+            <input id="tx-from" type="date">
+        </div>
+
+        <div class="form-group">
+            <label for="tx-to">Bis</label>
+            <input id="tx-to" type="date">
+        </div>
+
+        <div class="form-group">
+            <label for="tx-sort">Sortierung</label>
+            <select id="tx-sort">
+                <option value="desc">Neueste zuerst</option>
+                <option value="asc">Älteste zuerst</option>
+            </select>
+        </div>
+
+    </div>
+
+    <p
+        id="tx-date-error"
+        class="field-error"
+        role="alert"
+        hidden
+    ></p>
+
+    <div
+        id="tx-status"
+        class="message message-error"
+        role="alert"
+        hidden
+    ></div>
+
+    <div class="table-container">
+
+        <table class="data-table transaction-table">
+
+            <thead>
+                <tr>
+                    <th scope="col">Datum und Uhrzeit</th>
+                    <th scope="col">Unternehmen</th>
+                    <th scope="col">Kürzel</th>
+                    <th scope="col">Art</th>
+                    <th scope="col" class="numeric">Anzahl</th>
+                    <th scope="col" class="numeric">Kurs</th>
+                    <th scope="col" class="numeric">Gesamtbetrag</th>
+                    <th scope="col" class="numeric">Realisiert €</th>
+                    <th scope="col" class="numeric">Realisiert %</th>
+                </tr>
+            </thead>
+
+            <tbody id="tx-body"></tbody>
+
+        </table>
+
+    </div>
+
+    <p id="tx-empty" class="empty-state">
+        Transaktionen werden geladen ...
+    </p>
+
+    <p id="tx-count" class="muted"></p>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='js/transactions.js') }}"
+    defer
+></script>
+
+{% endblock %}

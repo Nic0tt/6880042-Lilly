@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Aktienkaufseite mit Mengeneingabe, Gesamtpreisvorschau
+    und ausdrücklicher Bestätigung von Kurs und Gesamtbetrag.
+
+    author: Lilly Dürr
+    date: 2026-11-27
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-056
+#}
+
+
+{% block page_description %}
+
+<p>
+    Kaufe ganze Aktien mit deinem virtuellen Guthaben.
+</p>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section
+    id="trade-root"
+    class="card trade-card"
+    data-trade-mode="buy"
+    data-resource-id="{{ stock_id }}"
+>
+
+    <p id="trade-loading" class="loading-state">
+        Aktieninformationen werden geladen ...
+    </p>
+
+    <div id="trade-content" hidden>
+
+        <h2 id="trade-company"></h2>
+
+        <p id="trade-ticker" class="muted"></p>
+
+        <div
+            id="trade-price-warning"
+            class="message message-warning"
+            role="alert"
+            hidden
+        ></div>
+
+        <div
+            id="trade-price-change"
+            class="message message-warning trade-price-change"
+            role="status"
+            hidden
+        >
+
+            <span id="trade-price-change-text"></span>
+
+            <button
+                id="trade-price-change-apply"
+                class="button button-secondary"
+                type="button"
+            >
+                Neuen Kurs übernehmen
+            </button>
+
+        </div>
+
+        <dl class="trade-facts">
+
+            <div>
+                <dt>Aktueller Kurs</dt>
+                <dd id="trade-price"></dd>
+            </div>
+
+            <div>
+                <dt>Kursstand</dt>
+                <dd id="trade-price-time"></dd>
+            </div>
+
+            <div>
+                <dt>Verfügbares Guthaben</dt>
+                <dd id="trade-balance"></dd>
+            </div>
+
+            <div>
+                <dt>Maximal kaufbar</dt>
+                <dd id="trade-max"></dd>
+            </div>
+
+        </dl>
+
+        <form id="trade-form" method="post" novalidate>
+
+            <div class="form-group">
+
+                <label for="trade-quantity">
+                    Anzahl der Aktien
+                </label>
+
+                <div class="trade-quantity-row">
+
+                    <input
+                        id="trade-quantity"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        aria-describedby="trade-quantity-error"
+                    >
+
+                    <button
+                        id="trade-max-button"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Maximum übernehmen
+                    </button>
+
+                </div>
+
+                <p
+                    id="trade-quantity-error"
+                    class="field-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+            </div>
+
+            <p class="trade-total">
+                Gesamtpreis:
+                <strong id="trade-total"></strong>
+            </p>
+
+            <p class="form-hint">
+                Es können nur ganze Aktien gekauft werden.
+                Transaktionsgebühren fallen nicht an.
+            </p>
+
+            <div class="button-group">
+
+                <button
+                    id="trade-submit"
+                    class="button button-primary"
+                    type="submit"
+                    disabled
+                >
+                    Kauf prüfen
+                </button>
+
+                <a class="button button-secondary" href="/stocks">
+                    Abbrechen
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div id="trade-result" hidden>
+
+        <h2>Kauf erfolgreich</h2>
+
+        <dl id="trade-result-facts" class="trade-facts"></dl>
+
+        <div class="button-group">
+
+            <a class="button button-primary" href="/portfolio">
+                Zum Portfolio
+            </a>
+
+            <a class="button button-secondary" href="/stocks">
+                Zur Aktienübersicht
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="trade-unavailable" hidden>
+
+        <p id="trade-unavailable-text" class="empty-state"></p>
+
+        <a class="button button-secondary" href="/stocks">
+            Zur Aktienübersicht
+        </a>
+
+    </div>
+
+</section>
+
+
+<dialog id="trade-dialog" aria-labelledby="trade-dialog-title">
+
+    <h2 id="trade-dialog-title">Kauf bestätigen</h2>
+
+    <div
+        id="trade-dialog-notice"
+        class="message message-warning"
+        role="alert"
+        hidden
+    ></div>
+
+    <dl id="trade-dialog-summary" class="trade-facts"></dl>
+
+    <p
+        id="trade-dialog-error"
+        class="field-error"
+        role="alert"
+        hidden
+    ></p>
+
+    <div class="button-group">
+
+        <button
+            id="trade-dialog-confirm"
+            class="button button-primary"
+            type="button"
+        >
+            Verbindlich kaufen
+        </button>
+
+        <button
+            id="trade-dialog-cancel"
+            class="button button-secondary"
+            type="button"
+        >
+            Abbrechen
+        </button>
+
+    </div>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='js/trade.js') }}"
+    defer
+></script>
+
+{% endblock %}

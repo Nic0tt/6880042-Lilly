@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+
+<!--
+    Modulbeschreibung:
+    Gemeinsame HTML-Basisvorlage von DividendLife.
+
+    author: Lilly Dürr
+    date: 2026-11-16
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-052
+-->
+
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>{{ page_title }} | DividendLife</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='css/style.css') }}"
+    >
+
+    {% block head %}{% endblock %}
+
+</head>
+
+<body
+    data-requires-auth="{{ 'true' if requires_auth else 'false' }}"
+    data-active-page="{{ active_page }}"
+>
+
+    <a class="skip-link" href="#main-content">
+        Zum Inhalt springen
+    </a>
+
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <a
+                class="brand"
+                href="{{ '/dashboard' if requires_auth else '/login' }}"
+            >
+
+                <svg
+                    class="brand-icon"
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M5 26V6M5 26H28"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M9 21L15 15L20 18L27 8"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M21 8H27V14"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+
+                </svg>
+
+                <span>DividendLife</span>
+
+            </a>
+
+            {% if requires_auth %}
+
+                <nav
+                    class="main-navigation"
+                    aria-label="Hauptnavigation"
+                >
+
+                    <a
+                        href="/dashboard"
+                        class="{{ 'active' if active_page == 'dashboard' else '' }}"
+                        {% if active_page == 'dashboard' %}
+                            aria-current="page"
+                        {% endif %}
+                    >
+                        Dashboard
+                    </a>
+
+                    <a
+                        href="/stocks"
+                        class="{{ 'active' if active_page == 'stocks' else '' }}"
+                        {% if active_page == 'stocks' %}
+                            aria-current="true"
+                        {% endif %}
+                    >
+                        Aktienübersicht
+                    </a>
+
+                    <a
+                        href="/portfolio"
+                        class="{{ 'active' if active_page == 'portfolio' else '' }}"
+                        {% if active_page == 'portfolio' %}
+                            aria-current="true"
+                        {% endif %}
+                    >
+                        Portfolio
+                    </a>
+
+                    <a
+                        href="/settings"
+                        class="{{ 'active' if active_page == 'settings' else '' }}"
+                        {% if active_page == 'settings' %}
+                            aria-current="page"
+                        {% endif %}
+                    >
+                        Einstellungen
+                    </a>
+
+                </nav>
+
+                <button
+                    id="logout-button"
+                    class="button button-outline-light"
+                    type="button"
+                    disabled
+                >
+                    Abmelden
+                </button>
+
+            {% else %}
+
+                <nav
+                    class="main-navigation"
+                    aria-label="Anmeldung und Registrierung"
+                >
+
+                    <a
+                        href="/login"
+                        class="{{ 'active' if active_page == 'login' else '' }}"
+                    >
+                        Anmeldung
+                    </a>
+
+                    <a
+                        href="/register"
+                        class="{{ 'active' if active_page == 'register' else '' }}"
+                    >
+                        Registrierung
+                    </a>
+
+                </nav>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+
+    <main
+        id="main-content"
+        class="page-container {{ 'auth-container' if not requires_auth else '' }}"
+    >
+
+        {% if requires_auth %}
+
+            <div class="page-heading">
+
+                <h1>{{ page_title }}</h1>
+
+                {% block page_description %}{% endblock %}
+
+            </div>
+
+        {% endif %}
+
+
+        {% if active_page == "portfolio" %}
+
+            {% set subpage = active_subpage | default("overview") %}
+
+            <nav
+                class="portfolio-navigation"
+                aria-label="Portfolio-Navigation"
+            >
+
+                <a
+                    href="/portfolio"
+                    class="{{ 'active' if subpage == 'overview' else '' }}"
+                >
+                    Übersicht
+                </a>
+
+                <a
+                    href="/portfolio/dividends"
+                    class="{{ 'active' if subpage == 'dividends' else '' }}"
+                >
+                    Dividenden
+                </a>
+
+                <a
+                    href="/portfolio/transactions"
+                    class="{{ 'active' if subpage == 'transactions' else '' }}"
+                >
+                    Transaktionen
+                </a>
+
+            </nav>
+
+        {% endif %}
+
+
+        <div
+            id="global-message"
+            class="message"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></div>
+
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <p>
+            DividendLife – Virtuelle Portfolioverwaltung
+        </p>
+
+        <p>
+            Studienprojekt · Keine Anlageberatung
+        </p>
+
+    </footer>
+
+
+    
+
+<script
+    src="{{ url_for('static', path='js/api.js') }}"
+    defer
+></script>
+
+<script
+    src="{{ url_for('static', path='js/session.js') }}"
+    defer
+></script>
+
+<script
+    src="{{ url_for('static', path='js/formatters.js') }}"
+    defer
+></script>
+
+<script
+    src="{{ url_for('static', path='js/common.js') }}"
+    defer
+></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+
+</html>

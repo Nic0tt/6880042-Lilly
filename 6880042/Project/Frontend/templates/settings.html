@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Einstellungen mit persönlichen Daten, Passwortänderung,
+    Verwaltung der monatlichen Ausgaben und Kontolöschung.
+
+    author: Lilly Dürr
+    date: 2026-11-27
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-060
+#}
+
+
+{% block page_description %}
+
+<p>
+    Verwalte deine Daten, Ausgaben und dein Konto.
+</p>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="card" aria-labelledby="profile-title">
+
+    <h2 id="profile-title">Persönliche Daten</h2>
+
+    <form id="name-form" novalidate>
+
+        <div class="form-group">
+            <label for="settings-username">Benutzername</label>
+            <input id="settings-username" type="text" readonly>
+            <p class="form-hint">Der Benutzername kann nicht geändert werden.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="settings-birth-date">Geburtsdatum</label>
+            <input id="settings-birth-date" type="text" readonly>
+            <p class="form-hint">Das Geburtsdatum kann nicht geändert werden.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="full_name">Vollständiger Name</label>
+            <input
+                id="full_name"
+                name="full_name"
+                type="text"
+                autocomplete="name"
+                maxlength="100"
+            >
+            <p id="full_name-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <button
+            id="name-submit"
+            class="button button-primary"
+            type="submit"
+            disabled
+        >
+            Name speichern
+        </button>
+
+    </form>
+
+</section>
+
+
+<section class="card" aria-labelledby="password-title">
+
+    <h2 id="password-title">Passwort ändern</h2>
+
+    <form id="password-form" method="post" action="javascript:void(0)" novalidate>
+
+        <div class="form-group">
+            <label for="current_password">Aktuelles Passwort</label>
+            <input
+                id="current_password"
+                name="current_password"
+                type="password"
+                autocomplete="current-password"
+            >
+            <p id="current_password-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-group">
+            <label for="new_password">Neues Passwort</label>
+            <input
+                id="new_password"
+                name="new_password"
+                type="password"
+                autocomplete="new-password"
+            >
+            <p class="form-hint">
+                Mindestens 8 Zeichen mit Groß- und Kleinbuchstaben,
+                Zahl und Sonderzeichen.
+            </p>
+            <p id="new_password-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-group">
+            <label for="password_confirmation">Neues Passwort bestätigen</label>
+            <input
+                id="password_confirmation"
+                name="password_confirmation"
+                type="password"
+                autocomplete="new-password"
+            >
+            <p id="password_confirmation-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <button
+            id="password-submit"
+            class="button button-primary"
+            type="submit"
+        >
+            Passwort ändern
+        </button>
+
+        <p class="form-hint">
+            Andere angemeldete Sitzungen werden beendet.
+        </p>
+
+    </form>
+
+</section>
+
+
+<section class="card" aria-labelledby="expenses-title">
+
+    <h2 id="expenses-title">Monatliche Ausgaben</h2>
+
+    <p class="form-hint">
+        Die Ausgaben dienen nur dem Vergleich mit den Dividenden.
+        Sie werden nicht vom virtuellen Guthaben abgebucht.
+    </p>
+
+    <div
+        id="expenses-status"
+        class="message message-error"
+        role="alert"
+        hidden
+    ></div>
+
+    <div class="table-container">
+
+        <table class="data-table expense-table">
+
+            <thead>
+                <tr>
+                    <th scope="col">Bezeichnung</th>
+                    <th scope="col" class="numeric">Monatlicher Betrag</th>
+                    <th scope="col">Aktionen</th>
+                </tr>
+            </thead>
+
+            <tbody id="expenses-body"></tbody>
+
+            <tfoot>
+                <tr>
+                    <th scope="row">Summe</th>
+                    <td id="expenses-total" class="numeric"><strong>–</strong></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+
+        </table>
+
+    </div>
+
+    <p id="expenses-empty" class="empty-state">
+        Ausgaben werden geladen ...
+    </p>
+
+    <button
+        id="expense-add"
+        class="button button-primary"
+        type="button"
+    >
+        Ausgabe hinzufügen
+    </button>
+
+</section>
+
+
+<section class="card danger-zone" aria-labelledby="danger-title">
+
+    <h2 id="danger-title">Konto löschen</h2>
+
+    <p>
+        Beim Löschen werden dein Spielstand, Portfolio, Transaktionen
+        und Ausgaben dauerhaft entfernt. Das kann nicht rückgängig
+        gemacht werden.
+    </p>
+
+    <button
+        id="delete-open"
+        class="button button-danger"
+        type="button"
+    >
+        Konto löschen
+    </button>
+
+</section>
+
+
+<dialog id="expense-dialog" aria-labelledby="expense-dialog-title">
+
+    <h2 id="expense-dialog-title">Ausgabe</h2>
+
+    <form id="expense-form" method="dialog" novalidate>
+
+        <div class="form-group">
+            <label for="expense_name">Bezeichnung</label>
+            <input id="expense_name" type="text" maxlength="100">
+            <p id="expense_name-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-group">
+            <label for="monthly_amount">Monatlicher Betrag in Euro</label>
+            <input
+                id="monthly_amount"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+            >
+            <p id="monthly_amount-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="button-group">
+            <button
+                id="expense-save"
+                class="button button-primary"
+                type="submit"
+            >
+                Speichern
+            </button>
+            <button
+                id="expense-cancel"
+                class="button button-secondary"
+                type="button"
+            >
+                Abbrechen
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<dialog id="expense-delete-dialog" aria-labelledby="expense-delete-title">
+
+    <h2 id="expense-delete-title">Ausgabe löschen</h2>
+
+    <p id="expense-delete-text"></p>
+
+    <p id="expense-delete-error" class="field-error" role="alert" hidden></p>
+
+    <div class="button-group">
+        <button
+            id="expense-delete-confirm"
+            class="button button-danger"
+            type="button"
+        >
+            Löschen
+        </button>
+        <button
+            id="expense-delete-cancel"
+            class="button button-secondary"
+            type="button"
+        >
+            Abbrechen
+        </button>
+    </div>
+
+</dialog>
+
+
+<dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
+
+    <h2 id="delete-dialog-title">Konto endgültig löschen?</h2>
+
+    <p>
+        Alle deine Daten werden dauerhaft gelöscht.
+        Gib zur Bestätigung dein aktuelles Passwort ein.
+    </p>
+
+    <form id="delete-form" method="post" action="javascript:void(0)" novalidate>
+
+        <div class="form-group">
+            <label for="delete_password">Aktuelles Passwort</label>
+            <input
+                id="delete_password"
+                type="password"
+                autocomplete="current-password"
+            >
+            <p id="delete_password-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="button-group">
+            <button
+                id="delete-confirm"
+                class="button button-danger"
+                type="submit"
+            >
+                Konto endgültig löschen
+            </button>
+            <button
+                id="delete-cancel"
+                class="button button-secondary"
+                type="button"
+            >
+                Abbrechen
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='js/auth.js') }}"
+    defer
+></script>
+
+<script
+    src="{{ url_for('static', path='js/settings.js') }}"
+    defer
+></script>
+
+{% endblock %}

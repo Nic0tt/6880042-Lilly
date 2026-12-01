@@ -1,0 +1,280 @@
+
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Aktienübersicht mit Suche, Sortierung,
+    Aktienauswahl und historischen Kursdiagrammen.
+
+    author: Lilly Dürr
+    date: 2026-11-17
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-055
+#}
+
+
+{% block page_description %}
+
+<p>
+    Entdecke und vergleiche die verfügbaren Aktien.
+</p>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="card">
+
+    <h2>Verfügbare Aktien</h2>
+
+    <div class="table-controls">
+
+        <div class="form-group">
+
+            <label for="stock-search">
+                Aktie suchen
+            </label>
+
+            <input
+                id="stock-search"
+                type="search"
+                placeholder="Unternehmen oder Kürzel"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="stock-sort">
+                Sortierung
+            </label>
+
+            <select id="stock-sort">
+
+                <option value="company_name:asc">
+                    Name A–Z
+                </option>
+
+                <option value="company_name:desc">
+                    Name Z–A
+                </option>
+
+                <option value="current_price:asc">
+                    Kurs aufsteigend
+                </option>
+
+                <option value="current_price:desc">
+                    Kurs absteigend
+                </option>
+
+                <option value="price_change:desc">
+                    Kursveränderung € absteigend
+                </option>
+
+                <option value="price_change:asc">
+                    Kursveränderung € aufsteigend
+                </option>
+
+                <option value="price_change_percentage:desc">
+                    Kursveränderung % absteigend
+                </option>
+
+                <option value="price_change_percentage:asc">
+                    Kursveränderung % aufsteigend
+                </option>
+
+                <option value="annual_dividend:desc">
+                    Dividende absteigend
+                </option>
+
+                <option value="annual_dividend:asc">
+                    Dividende aufsteigend
+                </option>
+
+                <option value="dividend_yield:desc">
+                    Dividendenrendite absteigend
+                </option>
+
+                <option value="dividend_yield:asc">
+                    Dividendenrendite aufsteigend
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div
+        id="stocks-status"
+        class="message"
+        role="status"
+        hidden
+    ></div>
+
+    <div class="table-container">
+
+        <table class="data-table stock-table">
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Vergleich</th>
+                    <th scope="col">Unternehmen</th>
+                    <th scope="col">Kürzel</th>
+                    <th scope="col" class="numeric">Kurs</th>
+                    <th scope="col" class="numeric">Veränderung €</th>
+                    <th scope="col" class="numeric">Veränderung %</th>
+                    <th scope="col" class="numeric">Dividende je Aktie</th>
+                    <th scope="col" class="numeric">Dividendenrendite</th>
+                    <th scope="col">Aktion</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="stock-table-body"></tbody>
+
+        </table>
+
+    </div>
+
+    <p
+        id="stock-empty"
+        class="empty-state"
+    >
+        Aktien werden geladen ...
+    </p>
+
+    <p
+        id="stock-count"
+        class="muted"
+    ></p>
+
+    <p
+        id="stock-updated"
+        class="form-hint"
+    ></p>
+
+</section>
+
+
+<section class="card">
+
+    <h2>Historische Kursentwicklung</h2>
+
+    <p class="muted">
+        Wähle Aktien in der Tabelle aus,
+        um ihre Kursentwicklung zu vergleichen.
+    </p>
+
+    <div class="stock-history-controls">
+
+        <div class="form-group">
+
+            <label for="history-period">
+                Zeitraum
+            </label>
+
+            <select id="history-period">
+
+                <option value="week">
+                    1 Woche
+                </option>
+
+                <option value="month" selected>
+                    1 Monat
+                </option>
+
+                <option value="halfyear">
+                    6 Monate
+                </option>
+
+                <option value="year">
+                    1 Jahr
+                </option>
+
+            </select>
+
+        </div>
+
+        <button
+            id="clear-stock-selection"
+            class="button button-secondary"
+            type="button"
+        >
+            Auswahl aufheben
+        </button>
+
+    </div>
+
+    <p
+        id="selected-stock-count"
+        class="muted"
+    >
+        0 Aktien ausgewählt
+    </p>
+
+    <div
+        id="stock-history-status"
+        class="empty-state"
+        role="status"
+    >
+        Bitte wähle mindestens eine Aktie aus.
+    </div>
+
+    <div id="stock-charts" hidden>
+
+        <h3>Prozentuale Kursentwicklung</h3>
+
+        <p class="form-hint">
+            Entwicklung gegenüber dem ersten
+            verfügbaren Kurs des gewählten Zeitraums.
+        </p>
+
+        <div class="chart-container">
+
+            <canvas
+                id="stock-performance-chart"
+                role="img"
+                aria-label="Prozentuale Kursentwicklung"
+            ></canvas>
+
+        </div>
+
+        <h3 class="section-spacing">
+            Absolute Kursentwicklung in Euro
+        </h3>
+
+        <div class="chart-container">
+
+            <canvas
+                id="stock-price-chart"
+                role="img"
+                aria-label="Historische Aktienkurse in Euro"
+            ></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='vendor/chartjs/chart.umd.min.js') }}"
+    defer
+></script>
+
+<script
+    src="{{ url_for('static', path='js/stocks.js') }}"
+    defer
+></script>
+
+{% endblock %}

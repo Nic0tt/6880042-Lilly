@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Portfolioübersicht mit Gesamtwerten, Bestand je
+    Unternehmen und aufklappbaren Kaufpositionen.
+
+    author: Lilly Dürr
+    date: 2026-11-27
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-057
+#}
+
+
+{% block page_description %}
+
+<p>
+    Deine gehaltenen Aktien und ihre Entwicklung.
+</p>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section class="card-grid">
+
+    <article class="card">
+        <p class="metric-label">Aktueller Portfoliowert</p>
+        <p id="pf-value" class="metric-value">–</p>
+    </article>
+
+    <article class="card">
+        <p class="metric-label">Nicht realisierter Gewinn/Verlust</p>
+        <p id="pf-profit" class="metric-value neutral">–</p>
+    </article>
+
+    <article class="card">
+        <p class="metric-label">Nicht realisierter Gewinn/Verlust in %</p>
+        <p id="pf-profit-pct" class="metric-value neutral">–</p>
+    </article>
+
+</section>
+
+
+<section class="card">
+
+    <h2>Gehaltene Aktien</h2>
+
+    <div class="table-controls">
+
+        <div class="form-group">
+            <label for="pf-search">Aktie suchen</label>
+            <input
+                id="pf-search"
+                type="search"
+                placeholder="Unternehmen oder Kürzel"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="pf-sort">Sortierung</label>
+            <select id="pf-sort">
+                <option value="name:asc">Name A–Z</option>
+                <option value="name:desc">Name Z–A</option>
+                <option value="value:desc">Gesamtwert absteigend</option>
+                <option value="value:asc">Gesamtwert aufsteigend</option>
+                <option value="profit:desc">Gewinn/Verlust absteigend</option>
+                <option value="profit:asc">Gewinn/Verlust aufsteigend</option>
+                <option value="yield:desc">Dividendenrendite absteigend</option>
+                <option value="yield:asc">Dividendenrendite aufsteigend</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="pf-filter">Filter</label>
+            <select id="pf-filter">
+                <option value="all">Alle gehaltenen Aktien</option>
+                <option value="profit">Nur mit Gewinn</option>
+                <option value="loss">Nur mit Verlust</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div
+        id="pf-status"
+        class="message message-warning"
+        role="status"
+        hidden
+    ></div>
+
+    <div class="table-container">
+
+        <table class="data-table portfolio-table">
+
+            <thead>
+                <tr>
+                    <th scope="col">Unternehmen</th>
+                    <th scope="col">Kürzel</th>
+                    <th scope="col" class="numeric">Anzahl</th>
+                    <th scope="col" class="numeric">Kurs</th>
+                    <th scope="col" class="numeric">Einkaufswert</th>
+                    <th scope="col" class="numeric">Aktueller Wert</th>
+                    <th scope="col" class="numeric">Gewinn/Verlust €</th>
+                    <th scope="col" class="numeric">Gewinn/Verlust %</th>
+                </tr>
+            </thead>
+
+            <tbody id="pf-body"></tbody>
+
+        </table>
+
+    </div>
+
+    <p id="pf-empty" class="empty-state">
+        Portfolio wird geladen ...
+    </p>
+
+    <a
+        id="pf-empty-action"
+        class="button button-primary"
+        href="/stocks"
+        hidden
+    >
+        Zur Aktienübersicht
+    </a>
+
+    <p id="pf-updated" class="form-hint"></p>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='js/portfolio.js') }}"
+    defer
+></script>
+
+{% endblock %}

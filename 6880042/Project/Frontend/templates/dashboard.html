@@ -1,0 +1,311 @@
+
+{% extends "base.html" %}
+
+{#
+    Modulbeschreibung:
+    Dashboard mit finanziellen Kennzahlen
+    und historischer Portfolioentwicklung.
+
+    author: Lilly Dürr
+    date: 2026-11-17
+    version: 1.0.0
+    licence: All rights reserved
+
+    KI-Unterstützung: KI-054
+#}
+
+
+{% block page_description %}
+
+<p>
+    Deine Finanzen auf einen Blick.
+</p>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div id="dashboard-content">
+
+    <div
+        id="dashboard-status"
+        class="message"
+        role="status"
+        hidden
+    ></div>
+
+
+    <div class="card-grid dashboard-grid">
+
+        <!-- Verfügbares Guthaben -->
+
+        <section class="card">
+
+            <p class="metric-label">
+                Verfügbares Guthaben
+            </p>
+
+            <div
+                id="cash-balance"
+                class="metric-value"
+            >
+                –
+            </div>
+
+            <p class="metric-description">
+                Für weitere Aktienkäufe verfügbar
+            </p>
+
+        </section>
+
+
+        <!-- Investiertes Kapital -->
+
+        <section class="card">
+
+            <p class="metric-label">
+                Investiertes Kapital
+            </p>
+
+            <div
+                id="invested-capital"
+                class="metric-value"
+            >
+                –
+            </div>
+
+            <p class="metric-description">
+                Einkaufswert deiner gehaltenen Aktien
+            </p>
+
+        </section>
+
+
+        <!-- Aktueller Depotwert -->
+
+        <section class="card">
+
+            <p class="metric-label">
+                Aktueller Depotwert
+            </p>
+
+            <div
+                id="portfolio-value"
+                class="metric-value"
+            >
+                –
+            </div>
+
+            <p class="metric-description">
+                Wert deiner gehaltenen Aktien
+            </p>
+
+        </section>
+
+
+        <!-- Nicht realisierte Gewinne und Verluste -->
+
+        <section class="card">
+
+            <p class="metric-label">
+                Gewinn / Verlust
+            </p>
+
+            <div
+                id="profit-loss"
+                class="metric-value"
+            >
+                –
+            </div>
+
+            <div
+                id="profit-loss-percentage"
+                class="metric-percentage"
+            >
+                –
+            </div>
+
+            <p class="metric-description">
+                Nicht realisierte Wertentwicklung
+            </p>
+
+        </section>
+
+
+        <!-- Realisierte Gewinne und Verluste -->
+
+        <section class="card">
+
+            <p class="metric-label">
+                Realisierter Gewinn / Verlust
+            </p>
+
+            <div
+                id="realized-profit-loss"
+                class="metric-value"
+            >
+                –
+            </div>
+
+            <p class="metric-description">
+                Aus bereits verkauften Aktien
+            </p>
+
+        </section>
+
+
+        <!-- Erwartete Dividende -->
+
+        <section class="card">
+
+            <p class="metric-label">
+                Erwartete Dividende pro Monat
+            </p>
+
+            <div
+                id="monthly-dividends"
+                class="metric-value"
+            >
+                –
+            </div>
+
+            <p class="metric-description">
+                Netto nach 30 % Steuer, rechnerischer Durchschnitt
+            </p>
+
+        </section>
+
+
+        <!-- Ausgabendeckung -->
+
+        <section class="card">
+
+            <p class="metric-label">
+                Ausgabendeckung
+            </p>
+
+            <div
+                id="coverage-ratio"
+                class="metric-value"
+            >
+                –
+            </div>
+
+            <div
+                id="coverage-progress"
+                class="progress-track coverage-progress"
+                role="progressbar"
+                aria-label="Deckung der monatlichen Ausgaben"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuetext="Noch nicht verfügbar"
+            >
+
+                <div
+                    id="coverage-fill"
+                    class="progress-fill"
+                ></div>
+
+            </div>
+
+            <p
+                id="coverage-description"
+                class="metric-description"
+            >
+                Monatliche Ausgaben: –
+            </p>
+
+            <p
+                id="coverage-hint"
+                class="form-hint"
+                hidden
+            ></p>
+
+            <a
+                id="coverage-action"
+                class="button button-primary"
+                href="/settings"
+                hidden
+            >
+                Monatliche Ausgaben hinterlegen
+            </a>
+
+        </section>
+
+    </div>
+
+
+    <!-- Historische Portfolioentwicklung -->
+
+    <section class="card">
+
+        <h2>
+            Portfolioentwicklung
+        </h2>
+
+        <p class="muted">
+            Historische Entwicklung deines Depotwerts.
+        </p>
+
+        <div
+            id="history-status"
+            class="loading-state"
+            role="status"
+        >
+            Portfoliohistorie wird geladen ...
+        </div>
+
+        <div
+            id="portfolio-chart-container"
+            class="chart-container"
+            hidden
+        >
+
+            <canvas
+                id="portfolio-chart"
+                role="img"
+                aria-label="Historische Entwicklung des Depotwerts"
+            >
+                Diagramm der historischen Portfoliowerte.
+            </canvas>
+
+        </div>
+
+        <p
+            id="history-summary"
+            class="form-hint"
+            hidden
+        ></p>
+
+    </section>
+
+
+    <!-- Aktualisierungszeitpunkt -->
+
+    <div class="dashboard-update">
+
+        <span id="last-updated">
+            Noch nicht aktualisiert
+        </span>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script
+    src="{{ url_for('static', path='vendor/chartjs/chart.umd.min.js') }}"
+    defer
+></script>
+
+<script
+    src="{{ url_for('static', path='js/dashboard.js') }}"
+    defer
+></script>
+
+{% endblock %}
